@@ -1,0 +1,1 @@
+curl -H "token: eyJhbGciOiJIUzUxMiIsInppcCI6IkdaSVAifQ.H4sIAAAAAAAA_6tWKi5NUrJScgwN8dANDXYNUtJRSq0oULIyNDezNDQzMzGx0FEqLU4t8kwBikGYeYm5qUAtiSm5mXlKtQC8yZB7QgAAAA.fzJp7AxFKlfwK-gqgy0olwrB_19-3Z_LFZC65834pWT2XYh1aiZyDTEjgyVnfcTtvleyEHHIH3HX4vVMTt-IhQ" http://localhost:8800/admin/system/sysUser/1/10

@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: service-oa
+  profiles:
+    active: dev
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
