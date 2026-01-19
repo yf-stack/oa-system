@@ -33,7 +33,7 @@ public interface OaProcessService extends IService<Process> {
     void startUp(ProcessFormVo processFormVo);
 
     //查询待处理任务列表
-    IPage<ProcessVo> findfindPending(Page<Process> pageParam);
+    IPage<ProcessVo> findPending(Page<Process> pageParam);
 
     //查看审批详情信息
     Map<String, Object> show(Long id);

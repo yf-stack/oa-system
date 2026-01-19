@@ -173,7 +173,7 @@ public class OaProcessServiceImpl extends ServiceImpl<OaProcessMapper, Process> 
 
     //查询待处理任务列表
     @Override
-    public IPage<ProcessVo> findfindPending(Page<Process> pageParam) {
+    public IPage<ProcessVo> findPending(Page<Process> pageParam) {
         //1 封装查询条件，根据当前登录的用户名称
         TaskQuery query = taskService.createTaskQuery()
                 .taskAssignee(LoginUserInfoHelper.getUsername())
@@ -262,10 +262,6 @@ public class OaProcessServiceImpl extends ServiceImpl<OaProcessMapper, Process> 
         //1 从approvalVo获取任务id，根据任务id获取流程变量
         String taskId = approvalVo.getTaskId();
         Map<String, Object> variables = taskService.getVariables(taskId);
-        for(Map.Entry<String,Object> entry:variables.entrySet()) {
-            System.out.println(entry.getKey());
-            System.out.println(entry.getValue());
-        }
 
         //2 判断审批状态值
         if(approvalVo.getStatus() == 1) {

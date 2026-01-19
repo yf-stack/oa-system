@@ -1,12 +1,14 @@
 package com.atguigu.common.config.exception;
 
 import com.atguigu.common.result.Result;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 
+@Slf4j
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -14,7 +16,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     @ResponseBody
     public Result error(Exception e) {
-        e.printStackTrace();
+        log.error(e.getMessage(), e);
         return Result.fail().message("执行全局异常处理...");
     }
 
@@ -22,7 +24,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ArithmeticException.class)
     @ResponseBody
     public Result error(ArithmeticException e) {
-        e.printStackTrace();
+        log.error(e.getMessage(), e);
         return Result.fail().message("执行特定异常处理...");
     }
 
@@ -30,7 +32,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(GuiguException.class)
     @ResponseBody
     public Result error(GuiguException e) {
-        e.printStackTrace();
+        log.error(e.getMessage(), e);
         return Result.fail().code(e.getCode()).message(e.getMsg());
     }
 

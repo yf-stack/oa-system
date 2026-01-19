@@ -49,7 +49,7 @@ public class ProcessController {
             @ApiParam(name = "limit", value = "每页记录数", required = true)
             @PathVariable Long limit) {
         Page<Process> pageParam = new Page<>(page,limit);
-        IPage<ProcessVo> pageModel = processService.findfindPending(pageParam);
+        IPage<ProcessVo> pageModel = processService.findPending(pageParam);
         return Result.ok(pageModel);
     }
 
